@@ -1,0 +1,5 @@
+Pasta com as 27 fotografias únicas de "Nossos momentos registrados".
+
+- foto-01.jpg ... foto-27.jpg: arquivos originais preservados, sem filtros.
+- Nota: foto 15.jpg do pacote original era idêntica (mesmo hash SHA-256) à foto 14.jpg e não foi duplicada.
+- Os caminhos e enquadramentos individuais (object-position) estão em ../data/exhibits.js.

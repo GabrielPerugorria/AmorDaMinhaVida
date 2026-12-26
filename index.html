@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#12100e" />
+  <meta name="color-scheme" content="dark" />
+  <title>Nossos momentos registrados</title>
+  <meta
+    name="description"
+    content="Nossos momentos registrados — até nos momentos mais bobos e simples, cada foto mostra um pouquinho do nosso amor."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Trilha sonora contínua iniciando direto na parte da kitnet (00:54.6), sem loop -->
+  <audio id="bgAudio" src="audio/trilha.mp3#t=54.6" preload="auto" playsinline></audio>
+
+  <main id="topo">
+    <!-- Abertura direta mobile-first -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="heroTitle">Nossos momentos registrados</h1>
+          <p class="hero__lead" id="heroLead">
+            Até nos momentos mais bobos e simples, cada foto mostra um pouquinho do nosso amor.
+          </p>
+        </div>
+
+        <figure class="hero__plate">
+          <button
+            type="button"
+            class="featured-frame"
+            id="featuredFrameBtn"
+            aria-label="Abrir foto 01"
+          >
+            <span class="clothespin clothespin--left" aria-hidden="true">
+              <span class="clothespin__wood"></span>
+              <span class="clothespin__spring"></span>
+            </span>
+            <span class="clothespin clothespin--right" aria-hidden="true">
+              <span class="clothespin__wood"></span>
+              <span class="clothespin__spring"></span>
+            </span>
+            <div class="featured-frame__mat">
+              <img
+                src="fotos/foto-01.jpg"
+                alt="Foto 01"
+                id="featuredImg"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </button>
+        </figure>
+
+        <div class="hero__jump">
+          <a href="#galeria" class="jump-link">Ver fotos</a>
+          <a href="#carta" class="jump-link jump-link--muted">Carta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de fotografias presas por prendedores de madeira -->
+    <section class="gallery" id="galeria" aria-label="Galeria de fotografias">
+      <div class="wall-panel">
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Carta final + botão direto de WhatsApp -->
+    <section class="letter-section" id="carta" aria-label="Carta para Isadora">
+      <div class="letter-section__inner">
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <div class="envelope__body"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__front"></div>
+            <div class="envelope__label">
+              <span class="envelope__for">Para</span>
+              <span class="envelope__recipient" id="envelopeRecipient">Isadora</span>
+            </div>
+            <button
+              type="button"
+              class="wax-seal"
+              id="waxSealBtn"
+              aria-expanded="false"
+              aria-controls="letterSheet whatsappWrap"
+              aria-label="Abrir envelope"
+            >
+              <span>I</span>
+            </button>
+          </div>
+
+          <article class="letter-sheet" id="letterSheet" aria-hidden="true">
+            <div class="letter-sheet__body" id="letterBody"></div>
+          </article>
+
+          <div class="whatsapp-wrap" id="whatsappWrap" aria-hidden="true">
+            <a
+              href="https://wa.me/5551996369110"
+              class="whatsapp-btn"
+              id="whatsappBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="whatsapp-btn__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.47-.29Z"></path>
+              </svg>
+              <span id="whatsappLabel">Quero conversar contigo ❤️</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__inner">
+      <span class="colophon__title">Nossos momentos registrados</span>
+    </div>
+  </footer>
+
+  <!-- Controle discreto da trilha sonora (acessível com o polegar) -->
+  <button
+    type="button"
+    class="audio-btn"
+    id="audioToggle"
+    aria-label="Tocar música"
+    aria-pressed="false"
+  >
+    <span class="audio-btn__bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="audio-btn__icon audio-btn__icon--play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <path d="M8 5.5v13l10.5-6.5L8 5.5z"></path>
+      </svg>
+    </span>
+    <span class="audio-btn__icon audio-btn__icon--pause" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+        <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+      </svg>
+    </span>
+    <span class="audio-btn__label" id="audioLabel">Tocar</span>
+  </button>
+
+  <!-- Modal ampliado limpo -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Foto ampliada"
+  >
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Fechar foto">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M18 6L6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+
+    <div class="lightbox__inner">
+      <div class="mat-print">
+        <div class="mat-print__frame">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <div class="mat-print__bar">
+          <span class="mono-num" id="lightboxPos">01 / 27</span>
+          <button type="button" class="fav-inline" id="favoriteBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path>
+            </svg>
+            <span id="favoriteBtnLabel">Guardar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/exhibits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
